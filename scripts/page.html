@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="{{initials}}">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:locale" content="fr_HT">
+  {{metadata}}
+  <link rel="icon" href="./assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <script src="./assets/js/app.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#coordonnees">{{t:skip}}</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="{{initials}}"><span class="brand-mark">{{initials}}</span><span class="brand-caption">{{t:directory}}</span></a>
+      <label class="language" id="language-control" hidden>
+        {{i:globe}}
+        <span class="visually-hidden" data-i18n="language">Langue</span>
+        <select id="language"><option value="fr" lang="fr">Français</option><option value="en" lang="en">English</option><option value="ht" lang="ht">Kreyòl ayisyen</option></select>
+        {{i:chevron}}
+      </label>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="name">
+      <div class="hero-shape" aria-hidden="true"></div>
+      <div class="identity">
+        <p class="eyebrow hero-kicker"><span class="gold-dash"></span>{{t:directory}}</p>
+        <h1 id="name"><span>{{family}}</span><span>{{given}}</span></h1>
+        <p class="identity-line">{{t:student}} <b aria-hidden="true">·</b> {{institution}}</p>
+        <p class="discipline">{{i:school}} {{specialty}}</p>
+      </div>
+      <div class="hero-emblem">
+        <div class="emblem-ring"><img src="./assets/images/logo.png" width="512" height="512" alt="Logo {{initials}}" fetchpriority="high"></div>
+      </div>
+      <a class="hero-location" href="{{mapUrl}}" target="_blank" rel="noopener noreferrer">{{i:pin}} {{city}}, {{country}}</a>
+    </section>
+    <nav class="quick" aria-label="Contact rapide" data-i18n-title="quick">
+      {{actions}}
+    </nav>
+    <div class="information" id="coordonnees" tabindex="-1">
+      <section class="detail-panel" aria-labelledby="details-heading">
+        <p class="eyebrow"><span class="gold-dash"></span>{{t:details}}</p>
+        <h2 id="details-heading">{{t:detailsHeading}}</h2>
+        <div class="contact-list">{{coordinates}}</div>
+      </section>
+      <section class="academic-panel" aria-labelledby="academic-heading">
+        <div class="academic-icon">{{i:school}}</div>
+        <p class="eyebrow"><span class="gold-dash"></span>{{t:academics}}</p>
+        <h2 id="academic-heading">{{t:academicsHeading}}</h2>
+        <dl>{{academic}}</dl>
+      </section>
+    </div>
+    <section class="save-panel" aria-label="vCard">
+      <div class="save-copy"><span class="save-icon">{{i:download}}</span><div><h2>{{t:save}}</h2><p>{{t:vcard}}</p></div></div>
+      <a class="button primary" href="./contact.vcf" download="PLPH.vcf">{{t:save}}{{i:arrow}}</a>
+    </section>
+    <section class="sharing" aria-labelledby="sharing-heading" id="partage">
+      <div class="share-copy">
+        <p class="eyebrow"><span class="gold-dash"></span>{{t:sharing}}</p>
+        <h2 id="sharing-heading">{{t:sharingHeading}}</h2>
+        <p class="scan-text">{{t:scan}}</p>
+        <div class="share-actions">
+          <button type="button" class="button outline" id="share" hidden>{{i:share}}{{t:share}}</button>
+          <button type="button" class="button outline" id="copy-link" hidden>{{i:link}}{{t:copyLink}}</button>
+        </div>
+      </div>
+      <div class="qr-frame" id="qr" hidden></div>
+    </section>
+    <figure class="motto"><blockquote>« {{slogan}} »</blockquote><figcaption>{{initials}}</figcaption></figure>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner"><span class="brand-mark">{{initials}}</span><span>{{name}}</span><a href="#top" aria-label="Retour en haut" data-i18n-title="backTop" class="back-top">{{i:up}}</a></div></footer>
+  <p id="status" class="toast" role="status" aria-live="polite"></p>
+  <dialog id="manual-copy"><form method="dialog"><label for="manual-value" data-i18n="failed">Copiez le texte sélectionné avec votre appareil.</label><input id="manual-value" readonly><button class="button primary" aria-label="Fermer" data-i18n-title="close">OK</button></form></dialog>
+</body>
+</html>

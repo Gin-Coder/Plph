@@ -1,0 +1,75 @@
+name: GitHub Pages · PLPH
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: plph-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: vars.PLPH_PUBLICATION_APPROVED == 'yes'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/configure-pages@v5
+        id: pages
+      - name: Construire le site
+        env:
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          test -n "$PAGES_URL"
+          node scripts/build.mjs _site "${PAGES_URL%/}/"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.release.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: release
+      - name: Vérifier la mise en ligne
+        env:
+          PAGES_URL: ${{ steps.release.outputs.page_url }}
+        run: |
+          test -n "$PAGES_URL"
+          PAGES_URL="${PAGES_URL%/}/"
+          curl --fail --silent --show-error --location --retry 6 --retry-all-errors "$PAGES_URL" -o /tmp/site.html
+          grep -F 'property="og:url" content="'"$PAGES_URL"'"' /tmp/site.html
+      - name: Générer et relire les QR d'impression
+        env:
+          PAGES_URL: ${{ steps.release.outputs.page_url }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qrencode zbar-tools librsvg2-bin
+          PAGES_URL="${PAGES_URL%/}/"
+          mkdir print
+          qrencode -l M -m 4 -s 48 -o print/plph-contact.png "$PAGES_URL"
+          qrencode -t SVG -l M -m 4 -s 12 -o print/plph-contact.svg "$PAGES_URL"
+          rsvg-convert print/plph-contact.svg -o /tmp/plph-svg.png
+          test "$(zbarimg --quiet --raw print/plph-contact.png)" = "$PAGES_URL"
+          test "$(zbarimg --quiet --raw /tmp/plph-svg.png)" = "$PAGES_URL"
+          echo "$PAGES_URL" > print/url.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plph-contact-qr-impression
+          path: print

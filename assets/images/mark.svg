@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs><linearGradient id="metal" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fff"/><stop offset="1" stop-color="#a6a6a6"/></linearGradient></defs>
+<circle cx="256" cy="256" r="251" fill="#101010" stroke="#a7a7a7" stroke-width="2"/>
+<circle cx="256" cy="256" r="224" fill="none" stroke="#776326"/>
+<path d="M143 175l113-43 113 43-113 42z M190 197v31l66 24 66-24v-31" fill="#ffc107"/>
+<text x="256" y="328" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-weight="700" font-style="italic" font-size="105" letter-spacing="-10" fill="url(#metal)">PLPH</text>
+<path d="M116 366h279m-206 15h133" stroke="#ffc107" stroke-width="4"/>
+</svg>
